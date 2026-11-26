@@ -540,12 +540,36 @@ function onSeekInput(e) {
 }
 
 /* ─────────── Mini-barre ─────────── */
+/* La barre est collée au bord haut du lecteur, qui coupe ce qui dépasse
+   (overflow: hidden pour les coins arrondis). Avec un input de 3px de haut,
+   la bille de 13px débordait au-dessus et sa moitié haute était coupée.
+   L'input prend donc toute la hauteur de la bille (fond transparent), et la
+   piste fine de 3px est dessinée au centre par ::-webkit-slider-runnable-track.
+   Bonus : la zone saisissable au doigt est plus haute. */
 .mini-range {
   width: 100%;
-  height: 3px;
+  height: 15px;
   display: block;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.mini-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--gold-border);
+  border-radius: var(--radius-full);
 }
 .mini-range::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -5px; /* (3 - 13) / 2 : bille centrée sur la piste */
+}
+.mini-range::-moz-range-track {
+  height: 3px;
+  background: var(--gold-border);
+  border-radius: var(--radius-full);
+}
+.mini-range::-moz-range-thumb {
   width: 13px;
   height: 13px;
 }
