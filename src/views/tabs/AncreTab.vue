@@ -142,6 +142,9 @@
               :maxlength="2000"
               :disabled="!online || store.sending"
               :placeholder="t('ai.placeholder')"
+              :spellcheck="true"
+              autocapitalize="sentences"
+              autocorrect="on"
               @ionFocus="composerFocused = true"
               @ionBlur="composerFocused = false"
             />
