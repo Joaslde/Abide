@@ -16,9 +16,26 @@ réinstaller une ancienne version pour comparer.
 
 ---
 
-## En cours
+## En cours (prochaine version : 1.7, versionCode 9)
 
-Rien pour l'instant.
+Branche `feat/v1.7`, non publiée.
+
+### Ajouté
+- Pourcentage affiché dans le cercle de chargement pendant le téléchargement d'une
+  version de la Bible.
+- Le titre du chapitre en haut du lecteur ouvre la grille des chapitres du livre.
+- Écran « Modifier le mot de passe » (comptes e-mail) ; l'option n'apparaît plus pour
+  les comptes Google.
+
+### Corrigé
+- Ouvrir un verset depuis le Guide, un surlignage, une note ou le verset du jour
+  défile maintenant jusqu'au verset (il était surligné mais restait hors écran).
+- Après une connexion depuis les Réglages, l'onglet Accueil allumé affichait encore
+  la page Plus.
+- « Modifier le mot de passe » ramenait à l'accueil.
+- Lecteur audio réduit : la bille de progression était coupée en deux.
+- Champ du Guide : correction orthographique et majuscules automatiques réactivées
+  (saisie vocale Gboard à confirmer).
 
 ---
 

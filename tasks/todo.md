@@ -11,6 +11,26 @@
 
 ---
 
+## 🔴 EN COURS, Version 1.7 (branche `feat/v1.7`, démarrée le 2026-11-26)
+
+Retours de l'utilisateur après la 1.6. Décisions prises le 2026-11-26 : vrai écran de
+changement de mot de passe, titre du lecteur vers la grille des chapitres, OTA
+auto-hébergé (plugin Capgo en mode manuel, bundles signés sur R2), commits locaux
+autorisés pendant son absence (rien de poussé, aucune écriture Supabase).
+
+- [ ] 1. Téléchargement d'une version de Bible (et de l'audio) : pourcentage affiché dans le cercle de chargement
+- [ ] 2. Titre « Livre N » du lecteur cliquable : ouvre la grille des chapitres du livre
+- [ ] 3. Lien vers un verset (surlignages, sources du Guide IA, etc.) : défilement fiable jusqu'au verset (cause racine à trouver, pas seulement la surbrillance)
+- [ ] 4. Saisie vocale Gboard impossible dans le champ du Guide IA
+- [ ] 5. Première connexion Google : onglet Accueil en surbrillance mais vue Plus affichée
+- [ ] 6. Profil > Modifier le mot de passe : vrai écran (nouveau + confirmation), masqué pour les comptes Google ; plus de retour à l'accueil
+- [ ] 7. Lecteur audio réduit : la bulle de progression est coupée par la barre
+- [ ] 8. OTA auto-hébergé : lire la doc Capgo (mode manuel, signature, compatibilité Capacitor 8) et les règles Google Play, puis intégrer le plugin ; aucun compte ni upload sans l'utilisateur
+- [ ] 9. Optimisation DEX (R8) avant février 2027 : à préparer avec une liste de tests complète
+- [ ] 10. Liste de tests sur téléphone pour l'utilisateur à son retour
+
+---
+
 ## 🔴 EN COURS, Changement de package Android (2026-09-10)
 
 > `com.abide.app` refusé par Play Console (déjà pris par un tiers). Remplacé par
