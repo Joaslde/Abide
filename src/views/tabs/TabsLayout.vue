@@ -1,6 +1,11 @@
 <template>
   <ion-page>
-    <ion-tabs @ionTabsWillChange="onTabChange">
+    <!-- :key = compte connecté. Connexion ou déconnexion → onglets reconstruits.
+         Sans ça, se connecter depuis Plus > Réglages > Connexion menait à
+         /tabs/home avec l'onglet Accueil allumé mais la page Plus encore
+         affichée : Ionic, venant de /auth/login, ne savait pas quelle page
+         d'onglet masquer et laissait l'ancienne par-dessus. -->
+    <ion-tabs :key="accountKey" @ionTabsWillChange="onTabChange">
       <ion-router-outlet />
 
       <ion-tab-bar slot="bottom" class="floating-bar" ref="barEl">
@@ -45,7 +50,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import {
   IonPage, IonTabs, IonRouterOutlet, IonTabBar,
   IonTabButton, IonLabel
@@ -54,10 +59,14 @@ import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { consumeResumePath } from '@/router'
 import NavIcon from '@/components/shared/NavIcon.vue'
+import { useAuthStore } from '@/stores/auth'
 
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
+const auth = useAuthStore()
+
+const accountKey = computed(() => auth.user?.id ?? 'guest')
 
 /**
  * Onglet actif suivi en JS (et pas seulement via la classe `tab-selected`
@@ -153,6 +162,17 @@ onBeforeUnmount(() => {
 // D'où une pastille qui restait sur l'onglet précédent.
 watch(active, syncIndicator)
 watch(() => route.path, syncIndicator)
+
+// Onglets reconstruits (changement de compte) : nouvelle barre, donc on
+// rebranche l'observateur et on replace la pastille.
+watch(accountKey, async () => {
+  classObserver?.disconnect()
+  classObserver = null
+  await nextTick()
+  observeTabClasses()
+  syncActive(route.path)
+  syncIndicator()
+})
 
 function onTabChange(e) {
   if (e?.detail?.tab) active.value = e.detail.tab
