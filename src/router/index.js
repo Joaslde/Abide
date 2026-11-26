@@ -261,6 +261,12 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    // Changement de mot de passe (comptes e-mail) → réservé aux connectés.
+    path: '/settings/password',
+    component: () => import('@/views/settings/ChangePasswordView.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     // Gestion / suppression de compte → réservé aux connectés.
     path: '/settings/account',
     component: () => import('@/views/settings/AccountManageView.vue'),

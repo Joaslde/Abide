@@ -41,7 +41,8 @@
 
         <!-- Actions de compte -->
         <div class="group">
-          <button class="item tappable" @click="go('/auth/forgot')">
+          <!-- Compte Google seul : pas de mot de passe Abide à changer. -->
+          <button v-if="hasPassword" class="item tappable" @click="go('/settings/password')">
             <span class="action">{{ t('settings.changePassword') }}</span>
             <ion-icon class="chev" :icon="chevronForward" />
           </button>
@@ -116,6 +117,13 @@ const infoRows = computed(() => {
  * marqueur fiable (bien plus que onboarding_done, qui peut être posé sans quiz).
  */
 const hasSpiritualProfile = computed(() => !!auth.profile?.user_profile)
+
+/** Le compte a-t-il un mot de passe (inscription par e-mail) ? Google seul : non. */
+const hasPassword = computed(() => {
+  const providers = auth.user?.app_metadata?.providers
+  if (Array.isArray(providers)) return providers.includes('email')
+  return auth.user?.app_metadata?.provider === 'email'
+})
 
 /**
  * Relance le quiz d'onboarding depuis les réglages. On lève le report de
