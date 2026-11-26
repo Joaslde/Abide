@@ -35,18 +35,24 @@
     >
       <!-- Quand le panneau d'actions est ouvert, on réserve de l'espace en bas
            pour que TOUS les versets restent atteignables au-dessus du panneau. -->
-      <div class="reader" :class="{ 'sel-padding': selection.hasSelection, 'audio-active': audioReadingMode }">
-        <header class="chap-head">
-          <span class="chap-book">{{ bookName }}</span>
-          <h1 class="chap-num">{{ chapter }}</h1>
-        </header>
+      <div ref="readerEl" class="reader" :class="{ 'sel-padding': selection.hasSelection, 'audio-active': audioReadingMode }">
+        <!-- Le titre ouvre la grille des chapitres du livre (sauter à un autre chapitre). -->
+        <button
+          type="button"
+          class="chap-head"
+          :aria-label="t('bible.openChapters', { book: bookName })"
+          @click="openChapterGrid"
+        >
+          <span class="chap-book">{{ bookName }} <ion-icon :icon="chevronDown" class="chap-chev" aria-hidden="true" /></span>
+          <span class="chap-num">{{ chapter }}</span>
+        </button>
 
         <div v-if="loading" class="state-msg">{{ t('bible.loading') }}</div>
         <div v-else-if="verses.length === 0" class="state-msg">{{ t('bible.empty') }}</div>
 
         <verse-item
           v-for="v in verses"
-          :id="`verse-${v.verse}`"
+          :data-verse="v.verse"
           :key="v.verse"
           :verse="v.verse"
           :text="v.text"
@@ -204,6 +210,7 @@ const chapterCount = ref(0)
  * en chapitre sans quitter la vue).
  */
 const titleEl = ref(null)
+const readerEl = ref(null) // conteneur des versets de CETTE page (voir verseEl)
 
 /**
  * Nom abrégé pour la BARRE uniquement (« Cantiques » au lieu de « Cantique des
@@ -457,29 +464,50 @@ async function flashTargetVerse() {
   flashVerse.value = n
   setTimeout(() => { flashVerse.value = null }, 2500)
 
-  // ⚠️ Un seul nextTick() ne suffit PAS : Ionic monte la vue avec une transition,
-  // et pendant ce temps l'ion-content n'est pas encore scrollable. scrollIntoView
-  // partait dans le vide → le verset était bien surligné mais restait hors écran,
-  // obligeant à défiler à la main. On réessaie jusqu'à ce que le scroll prenne.
+  // Un seul nextTick() ne suffit PAS : Ionic monte la vue avec une transition,
+  // et pendant ce temps l'ion-content n'est pas encore scrollable. On réessaie
+  // jusqu'à ce que le verset soit réellement à l'écran (4 s maximum).
   await nextTick()
-  for (let i = 0; i < 20; i++) {
-    const el = document.getElementById(`verse-${n}`)
+  const deadline = Date.now() + 4000
+  let first = true
+  while (Date.now() < deadline) {
+    if (Number(route.query.v) !== n) return // une autre cible a pris le relais
+    const el = verseEl(n)
+    if (el && isInViewport(el)) return
     if (el) {
-      // 1re tentative en 'auto' (instantané) : si la vue est prête, c'est réglé
-      // sans animation inutile. Les suivantes en 'smooth' pour rester agréable.
-      el.scrollIntoView({ block: 'center', behavior: i === 0 ? 'auto' : 'smooth' })
-      await new Promise((r) => setTimeout(r, 140))
-      if (isInViewport(el)) return // verset réellement à l'écran → terminé
+      // 1re tentative instantanée, les suivantes animées.
+      el.scrollIntoView({ block: 'center', behavior: first ? 'auto' : 'smooth' })
+      first = false
+      await new Promise((r) => setTimeout(r, 160))
     } else {
       await new Promise((r) => setTimeout(r, 120))
     }
   }
 }
 
-/** L'élément est-il réellement visible dans la fenêtre ? */
+/**
+ * Verset de CE chapitre. Ionic garde les chapitres déjà ouverts dans le DOM
+ * (pages cachées) : un document.getElementById('verse-16') renvoyait le verset
+ * 16 d'un AUTRE chapitre caché, d'où un verset surligné mais jamais atteint.
+ * On cherche donc uniquement dans le lecteur de cette page.
+ */
+function verseEl(n) {
+  return readerEl.value?.querySelector(`[data-verse="${n}"]`) ?? null
+}
+
+/**
+ * L'élément est-il réellement visible ? Une page cachée a un rectangle vide
+ * (0 x 0), qui passait auparavant pour « visible ».
+ */
 function isInViewport(el) {
   const r = el.getBoundingClientRect()
+  if (r.height === 0 && r.width === 0) return false
   return r.top >= 0 && r.bottom <= (window.innerHeight || document.documentElement.clientHeight)
+}
+
+/** L'URL courante désigne-t-elle CE chapitre (et pas une autre page en cache) ? */
+function routeIsThisBook() {
+  return route.params.bookId === bookId
 }
 
 onMounted(async () => {
@@ -490,7 +518,11 @@ onMounted(async () => {
 })
 
 // Réagir au changement de chapitre dans l'URL (prev/next, swipe).
+// useRoute() est global : les chapitres cachés en cache reçoivent aussi chaque
+// navigation. Sans ce garde-fou, un Jean 3 caché devenait « Jean 8 » quand on
+// ouvrait Romains 8 (et écrasait le dernier chapitre lu).
 watch(() => route.params.chapter, async (c) => {
+  if (!routeIsThisBook()) return
   const n = Number(c)
   if (n && n !== chapter.value) {
     chapter.value = n
@@ -502,16 +534,22 @@ watch(() => route.params.chapter, async (c) => {
 // Source IA vers un autre verset du chapitre DÉJÀ ouvert : seul ?v= change,
 // donc ni onMounted ni le watch du chapitre ne se déclenchent.
 watch(() => route.query.v, (v) => {
-  if (v) flashTargetVerse()
+  if (v && routeIsThisBook() && Number(route.params.chapter) === chapter.value) flashTargetVerse()
 })
 
 // Auto-scroll vers le verset en cours de lecture audio (sync timestamps).
 // On ne défile que si CE chapitre est celui qui joue.
 watch(() => audio.activeVerse, (verse) => {
   if (!verse || !isThisChapterPlaying.value) return
-  const el = document.getElementById(`verse-${verse}`)
+  const el = verseEl(verse)
   if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' })
 })
+
+/** Grille des chapitres du livre courant. */
+function openChapterGrid() {
+  if (selection.hasSelection) return // la sélection de versets a la main
+  router.push(`/tabs/immersion/book/${bookId}`)
+}
 
 function goChapter(n) {
   if (n < 1 || n > chapterCount.value) return
@@ -593,8 +631,20 @@ ion-content { --background: var(--navy); }
 /* display: contents → le header ne crée pas de boîte : le libellé et le chiffre
    deviennent frères directs des versets, ce qui permet au chiffre de FLOTTER et
    au texte des versets de s'enrouler autour (effet journal). */
+/* display: contents garde la mise en page éditoriale (le gros chiffre flotte
+   à côté du 1er verset) tout en rendant le titre cliquable : le clic sur ses
+   enfants remonte jusqu'au bouton. */
 .chap-head {
   display: contents;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.chap-chev {
+  font-size: 12px;
+  vertical-align: -1px;
+  margin-left: 2px;
 }
 .chap-book {
   display: block;

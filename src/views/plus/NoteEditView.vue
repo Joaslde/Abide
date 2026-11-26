@@ -209,9 +209,11 @@ function toggleVerses() {
 }
 
 function goToRef(ref) {
-  const { bookId, chapter } = parseRef(ref)
+  const { bookId, chapter, vStart } = parseRef(ref)
   saveNow()
-  router.push(`/tabs/immersion/book/${bookId}/${chapter}`)
+  // ?v= : le lecteur défile jusqu'au verset tagué.
+  const query = vStart ? `?v=${vStart}` : ''
+  router.push(`/tabs/immersion/book/${bookId}/${chapter}${query}`)
 }
 </script>
 

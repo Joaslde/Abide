@@ -54,7 +54,8 @@ async function refresh() {
 onMounted(refresh)
 
 function openChapter(h) {
-  router.push(`/tabs/immersion/book/${h.book_id}/${h.chapter}`)
+  // ?v= : le lecteur défile jusqu'au verset surligné.
+  router.push(`/tabs/immersion/book/${h.book_id}/${h.chapter}?v=${h.verse}`)
 }
 
 async function remove(id) {

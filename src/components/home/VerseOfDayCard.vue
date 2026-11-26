@@ -118,7 +118,7 @@ watch(() => bible.activeVersion, loadText, { immediate: true })
 
 /** Ouvre la Bible au chapitre du passage (le lecteur scrolle au verset). */
 function open() {
-  router.push(`/tabs/immersion/book/${ref_.book_id}/${ref_.chapter}`)
+  router.push(`/tabs/immersion/book/${ref_.book_id}/${ref_.chapter}?v=${ref_.verse_start}`)
 }
 
 /** Ouvre le Guide IA en mode MÉDITATION, avec ce verset déjà dans le champ. */
