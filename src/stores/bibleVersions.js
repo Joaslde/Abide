@@ -159,9 +159,10 @@ export const useBibleVersionsStore = defineStore('bibleVersions', () => {
     if (!entry || installedIds.value.includes(id)) return
     downloading.value = { ...downloading.value, [id]: 0 }
     try {
-      // getFromHTTPRequest ne donne pas de progression fine → on simule un
-      // état "en cours" puis "terminé" (le plugin télécharge en un bloc).
-      await downloadVersion(id, entry.url)
+      // Avancement réel (octets reçus / taille) affiché dans le cercle de chargement.
+      await downloadVersion(id, entry.url, (percent) => {
+        if (id in downloading.value) downloading.value = { ...downloading.value, [id]: percent }
+      })
       // On mémorise les MÉTADONNÉES (pas juste l'id) pour pouvoir afficher la
       // version hors ligne, sans le manifeste.
       installedVersions.value = [

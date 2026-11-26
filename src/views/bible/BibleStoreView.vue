@@ -59,8 +59,16 @@
               </template>
 
               <!-- Téléchargement en cours -->
-              <span v-else-if="store.isDownloading(v.id)" class="downloading">
+              <span
+                v-else-if="store.isDownloading(v.id)"
+                class="downloading"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :aria-valuenow="store.progressOf(v.id)"
+              >
                 <ion-spinner name="crescent" />
+                <span class="dl-pct">{{ store.progressOf(v.id) }}%</span>
               </span>
 
               <!-- Téléchargeable -->
@@ -256,6 +264,21 @@ ion-content { --background: var(--navy); }
 }
 .badge-active ion-icon { font-size: 16px; }
 
-.downloading { display: flex; align-items: center; }
-.downloading ion-spinner { color: var(--gold); width: 24px; height: 24px; }
+/* Le pourcentage est centré DANS le cercle qui tourne. */
+.downloading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.downloading ion-spinner { position: absolute; inset: 0; color: var(--gold); width: 44px; height: 44px; }
+.dl-pct {
+  font-family: var(--font-app);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
 </style>

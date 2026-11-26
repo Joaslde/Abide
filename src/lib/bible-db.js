@@ -158,19 +158,58 @@ export function getActiveVersion() {
  *
  * @param {string} versionId  ex : 'KJV'
  * @param {string} url        URL publique du .db (manifeste R2)
+ * @param {(percent: number) => void} [onProgress]  avancement 0..100
  */
-export async function downloadVersion(versionId, url) {
+export async function downloadVersion(versionId, url, onProgress) {
   if (isNative) {
     const sqlite = await ensurePlugin()
-    // getFromHTTPRequest télécharge le .db directement dans le dossier des
-    // bases du plugin (nom = celui encodé dans l'URL). On s'assure que le
-    // fichier distant est nommé "<dbName>SQLite.db" pour être reconnu.
-    await sqlite.getFromHTTPRequest(url, true)
+    try {
+      await downloadWithProgress(sqlite, versionId, url, onProgress)
+    } catch (e) {
+      // Repli : l'ancienne méthode (sans progression), qui a fait ses preuves.
+      console.warn('[bible-db] Téléchargement avec progression impossible, repli :', e?.message)
+      await sqlite.getFromHTTPRequest(url, true)
+    }
   } else {
     // Web/dev : on garde les octets en mémoire (pas de FS persistant simple).
     const res = await fetch(url)
     if (!res.ok) throw new Error(`Téléchargement échoué : HTTP ${res.status}`)
     webDownloaded.set(versionId, new Uint8Array(await res.arrayBuffer()))
+  }
+}
+
+// Dossier temporaire (sous files/) où le .db arrive avant d'être déplacé dans
+// le dossier des bases du plugin SQLite.
+const DL_DIR = 'bible-dl'
+
+/**
+ * getFromHTTPRequest ne donne aucune progression. On télécharge donc le .db
+ * avec Filesystem (qui émet l'avancement octet par octet) dans files/bible-dl,
+ * puis le plugin SQLite le DÉPLACE (pas de copie) dans son dossier en ajoutant
+ * le suffixe : <dbName>.db devient <dbName>SQLite.db, le nom qu'ouvre initBible.
+ */
+async function downloadWithProgress(sqlite, versionId, url, onProgress) {
+  const { Filesystem, Directory } = await import('@capacitor/filesystem')
+  const fileName = `${dbNameFor(versionId)}.db`
+  const path = `${DL_DIR}/${fileName}`
+
+  // downloadFile ne crée pas les dossiers parents.
+  try {
+    await Filesystem.mkdir({ path: DL_DIR, directory: Directory.Data, recursive: true })
+  } catch { /* existe déjà */ }
+
+  const listener = await Filesystem.addListener('progress', (status) => {
+    if (!onProgress || status.url !== url || !status.contentLength) return
+    onProgress(Math.min(99, Math.round((status.bytes / status.contentLength) * 100)))
+  })
+  try {
+    await Filesystem.downloadFile({ url, path, directory: Directory.Data, progress: true })
+    await sqlite.moveDatabasesAndAddSuffix(`files/${DL_DIR}`, [fileName])
+    onProgress?.(100)
+  } finally {
+    await listener.remove()
+    // Fichier temporaire restant (échec avant ou pendant le déplacement).
+    try { await Filesystem.deleteFile({ path, directory: Directory.Data }) } catch { /* déjà déplacé */ }
   }
 }
 
