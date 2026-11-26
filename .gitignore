@@ -35,3 +35,8 @@ keystore.properties
 dist-bibles/
 CLAUDE.md
 tasks/lessons.md
+
+# Clés de signature des mises à jour à distance (OTA) : la privée ne doit JAMAIS être commitée
+.ota-keys/
+# Paquets OTA générés (scripts/ota-release.js)
+dist-ota/

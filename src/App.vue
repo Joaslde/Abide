@@ -42,6 +42,7 @@ import { initAdMob } from '@/lib/admob'
 import { initAppsFlyer } from '@/lib/appsflyer'
 import { syncPurchasesUser } from '@/lib/purchases'
 import { App as CapApp } from '@capacitor/app'
+import { otaAppReady, checkForOtaUpdate } from '@/lib/ota'
 import { useAuthStore } from '@/stores/auth'
 import { shouldAskBatteryExemption, requestIgnoreBatteryOptimizations } from '@/lib/battery-optimization'
 import AudioPlayerSheet from '@/components/bible/AudioPlayerSheet.vue'
@@ -93,6 +94,7 @@ CapApp.addListener('appStateChange', ({ isActive }) => {
   if (!isActive) return
   auth.touchClock()
   if (auth.isAuthenticated) auth.fetchProfile().catch(() => { /* hors ligne */ })
+  checkForOtaUpdate() // au plus une fois par heure, en Wi-Fi (voir lib/ota.js)
 }).catch(() => { /* web : pas d'événement natif */ })
 
 /**
@@ -110,6 +112,11 @@ function onImageShareClose() {
 
 // Les plugins/ressources natifs s'initialisent ici au démarrage de l'app.
 onMounted(() => {
+  // Mises à jour à distance : l'app a démarré, on le confirme au plugin (sinon
+  // retour automatique à la version précédente), puis on cherche une mise à jour
+  // un peu plus tard pour ne pas ralentir le démarrage.
+  otaAppReady()
+  setTimeout(checkForOtaUpdate, 15000)
   // Prépare ET préchauffe la Bible locale (copie le .db bundlé sur natif,
   // charge le WASM sur web, puis chauffe le cache SQLite). Non bloquant :
   // les vues attendent l'init via leurs propres getters, mais grâce au

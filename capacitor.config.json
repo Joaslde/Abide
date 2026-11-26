@@ -23,6 +23,15 @@
     "CapacitorHttp": {
       "enabled": true
     },
+    "CapacitorUpdater": {
+      "autoUpdate": "off",
+      "updateUrl": "",
+      "channelUrl": "",
+      "statsUrl": "",
+      "appReadyTimeout": 10000,
+      "resetWhenUpdate": true,
+      "publicKey": "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAp7h5J9pGfeer0y/pbcSh8kA2xJjnCmT7l5US/mfAzjelqrV755N2\n8oIzMsq27fCjjB4pXxze4OfbkPmqOMNa6Ixn7Q+EapPUbOrzlb44OL9poOtUmFSx\nh341vZLFtqCLo7GrzwO/M5xM2P8QEso79iiWx7AXc37EPXNl10pjb+DiImBP0SQh\nW4aTkisvPAWuV81oXJKlGmWvKB9NXunzsfWrkDnv71x9XMsLIY/z+Bgy8gsaNOWX\n72XicDMQZcgI/XlXBmVBE6vnW9LZBdyu79NbiK48LHnXvt56MaMaoyjzHZl9jMVv\nzxRmhNlNLJezxV4BOoSdtwF5RYpi3G8wuQIDAQAB\n-----END RSA PUBLIC KEY-----\n"
+    },
     "SocialLogin": {
       "providers": {
         "google": true,

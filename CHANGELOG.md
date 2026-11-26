@@ -26,6 +26,8 @@ Branche `feat/v1.7`, non publiée.
 - Le titre du chapitre en haut du lecteur ouvre la grille des chapitres du livre.
 - Écran « Modifier le mot de passe » (comptes e-mail) ; l'option n'apparaît plus pour
   les comptes Google.
+- Mises à jour à distance (OTA) : les prochaines corrections pourront arriver sans
+  passer par le Play Store (en Wi-Fi, appliquées au lancement suivant).
 
 ### Corrigé
 - Ouvrir un verset depuis le Guide, un surlignage, une note ou le verset du jour
@@ -34,8 +36,8 @@ Branche `feat/v1.7`, non publiée.
   la page Plus.
 - « Modifier le mot de passe » ramenait à l'accueil.
 - Lecteur audio réduit : la bille de progression était coupée en deux.
-- Champ du Guide : correction orthographique et majuscules automatiques réactivées
-  (saisie vocale Gboard à confirmer).
+- Saisie vocale du clavier (Gboard) et suggestions impossibles dans les champs de
+  texte : une option de configuration Android les désactivait.
 
 ---
 
