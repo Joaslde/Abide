@@ -18,16 +18,20 @@ changement de mot de passe, titre du lecteur vers la grille des chapitres, OTA
 auto-hébergé (plugin Capgo en mode manuel, bundles signés sur R2), commits locaux
 autorisés pendant son absence (rien de poussé, aucune écriture Supabase).
 
-- [ ] 1. Téléchargement d'une version de Bible (et de l'audio) : pourcentage affiché dans le cercle de chargement
-- [ ] 2. Titre « Livre N » du lecteur cliquable : ouvre la grille des chapitres du livre
-- [ ] 3. Lien vers un verset (surlignages, sources du Guide IA, etc.) : défilement fiable jusqu'au verset (cause racine à trouver, pas seulement la surbrillance)
-- [ ] 4. Saisie vocale Gboard impossible dans le champ du Guide IA
-- [ ] 5. Première connexion Google : onglet Accueil en surbrillance mais vue Plus affichée
-- [ ] 6. Profil > Modifier le mot de passe : vrai écran (nouveau + confirmation), masqué pour les comptes Google ; plus de retour à l'accueil
-- [ ] 7. Lecteur audio réduit : la bulle de progression est coupée par la barre
-- [ ] 8. OTA auto-hébergé : lire la doc Capgo (mode manuel, signature, compatibilité Capacitor 8) et les règles Google Play, puis intégrer le plugin ; aucun compte ni upload sans l'utilisateur
-- [ ] 9. Optimisation DEX (R8) avant février 2027 : à préparer avec une liste de tests complète
-- [ ] 10. Liste de tests sur téléphone pour l'utilisateur à son retour
+Codé et compilé le 2026-11-26 (commits locaux sur feat/v1.7), **reste à tester sur téléphone** :
+
+- [x] 1. Pourcentage dans le cercle de téléchargement d'une version (Filesystem.downloadFile + moveDatabasesAndAddSuffix, repli sur l'ancienne méthode)
+- [x] 2. Titre « Livre N » du lecteur → grille des chapitres
+- [x] 3. Défilement vers un verset : cause = ids dupliqués entre chapitres en cache Ionic ; + ?v= ajouté aux surlignages, notes, verset du jour ; + watch de route limités à la page concernée
+- [x] 4. Saisie vocale Gboard : cause = android.captureInput true (connexion clavier TYPE_NULL), retiré (natif : Play Store uniquement)
+- [x] 5. Onglet Accueil allumé / page Plus affichée : ion-tabs :key = compte
+- [x] 6. Écran Modifier le mot de passe (/settings/password), masqué pour les comptes Google
+- [x] 7. Bille du lecteur réduit entière
+- [x] 8. OTA : plugin @capgo/capacitor-updater 8.54.2 en mode manuel, aucune URL Capgo, clés RSA dans .ota-keys/ (gitignoré), scripts/ota-release.js (vérif locale OK), doc docs/ota.md. **Rien n'a été envoyé sur R2.**
+- [x] 9. R8 activé dans android/app/build.gradle + règles dans android/app/proguard-rules.pro (⚠️ android/ non versionné)
+- [ ] 10. Tests sur téléphone par l'utilisateur (liste donnée le 2026-11-26), puis version 1.7 (versionCode 9)
+- [ ] 11. L'utilisateur sauvegarde .ota-keys/ota_private.pem hors du dépôt
+- [ ] 12. Premier test OTA réel après la 1.7 : publier 9.1 (avec son accord, envoi sur R2)
 
 ---
 
