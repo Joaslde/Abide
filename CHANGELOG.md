@@ -16,9 +16,15 @@ réinstaller une ancienne version pour comparer.
 
 ---
 
-## En cours (prochaine version : 1.7, versionCode 9)
+## En cours
 
-Branche `feat/v1.7`, non publiée.
+Rien pour l'instant.
+
+---
+
+## 1.7 (versionCode 9), importée le 28 novembre 2026, test interne puis production
+
+Branche `feat/v1.7`. Première version optimisée par R8 (code compacté et obscurci).
 
 ### Ajouté
 - Pourcentage affiché dans le cercle de chargement pendant le téléchargement d'une

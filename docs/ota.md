@@ -49,6 +49,24 @@ données, de publicité ou de fonction de paiement non déclarée.
 - Le chiffrement n'empêche pas de lire le code (la clé publique est dans l'app) : il
   garantit seulement que la mise à jour vient de nous.
 
+## Où sont les choses (pour toute session de travail)
+
+| Élément | Emplacement |
+|---|---|
+| Clé privée de signature | `.ota-keys/ota_private.pem` sur le PC de développement (gitignoré). **Aucune autre copie n'existe** tant que Joas n'en a pas fait une sauvegarde hors du dépôt. |
+| Clé publique | `.ota-keys/ota_public.pem`, et dans `capacitor.config.json` > `plugins.CapacitorUpdater.publicKey` (compilée dans l'app, donc non modifiable sans version Play Store) |
+| Script de génération des clés | `scripts/ota-keys.js` (refuse d'écraser une clé existante : ne jamais la régénérer, toutes les apps installées en dépendent) |
+| Script de publication | `scripts/ota-release.js` |
+| Code dans l'app | `src/lib/ota.js`, appelé depuis `src/App.vue` |
+| Stockage des mises à jour | Cloudflare R2, `ota/android/<versionCode>/` (manifeste + zip chiffré) |
+| Clés R2 pour publier | `.env.local` : `CLOUDFLARE_R2_*` et `R2_PUBLIC_BASE_URL` (gitignoré) |
+| Adresse lue par l'app | `VITE_OTA_BASE_URL` dans `.env.local` (modèle dans `.env.example`) |
+
+À savoir avant de publier :
+- Le numéro de mise à jour (`--seq`) est calculé tout seul à partir du manifeste en ligne ; le versionCode vient de `android/app/build.gradle`. Ce fichier n'est pas versionné : le versionCode doit être celui de la version Play Store réellement installée sur les téléphones visés.
+- Ne jamais envoyer sur R2 (`--upload`) sans l'accord explicite de Joas.
+- Le premier envoi réel n'a pas encore été fait (au 29 novembre 2026) : le circuit complet (téléchargement, redémarrage, retour arrière) reste à valider sur un téléphone avec une première mise à jour de test.
+
 ## Publier une mise à jour
 
 1. Faire les corrections, les tester sur téléphone, les commiter.

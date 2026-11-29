@@ -188,6 +188,18 @@ Déclencheurs et fréquence :
 - Vérifier la compatibilité d'un plugin avec Capacitor 6 avant installation
 - Le background audio utilise uniquement `@capacitor-community/audio` — ne pas utiliser la Web Audio API pour l'audio Bible
 
+### Mises à jour à distance (OTA)
+
+- Depuis la 1.7, le code web (`dist/`) peut être mis à jour sans Play Store : lire
+  **`docs/ota.md`** avant toute publication (ce qui peut partir en OTA ou non, où est la clé
+  de signature, commandes).
+- Tout ce qui touche au natif (plugin, permission, `capacitor.config.json`, `android/`)
+  exige une version Play Store, jamais l'OTA.
+- Une mise à jour OTA ne doit jamais ajouter de collecte de données, de publicité ou de
+  paiement non déclarés (règle Google Play, voir `docs/ota.md`).
+- Ne jamais envoyer sur R2 (`--upload`) sans l'accord explicite de l'utilisateur. Ne jamais
+  commiter ni afficher `.ota-keys/ota_private.pem`, ne jamais régénérer la paire de clés.
+
 ### Vue 3 / Ionic
 
 - Utiliser la Composition API (`setup()` ou `<script setup>`) — pas l'Options API
@@ -263,6 +275,7 @@ Exemple :
 | État des tâches | `tasks/todo.md` |
 | Leçons apprises | `tasks/lessons.md` |
 | Historique des versions | `CHANGELOG.md` |
+| Mises à jour à distance (OTA), clés, publication | `docs/ota.md` |
 | Guide de rédaction (ton, vocabulaire) | `docs/copywriting.md` |
 | Client Supabase | `src/lib/supabase.js` |
 | Client OpenRouter | `src/lib/openrouter.js` |
