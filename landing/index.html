@@ -3,88 +3,426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abide - Ta Bible, ta prière, ton guide au quotidien</title>
-  <meta name="description" content="Abide t'accompagne dans la lecture de la Bible, la prière et ta croissance spirituelle, avec un guide IA pastoral à tes côtés." />
+  <title>Abide : la Bible et la prière, toute la semaine</title>
+  <meta name="description" content="Lis la Bible sans connexion, écoute-la, prie matin et soir et avance avec ceux que tu aimes. Abide est gratuite sur Android." />
+  <link rel="canonical" href="https://www.toabide.online/" />
+  <meta name="theme-color" content="#0b1624" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Abide" />
+  <meta property="og:title" content="Abide : la Bible et la prière, toute la semaine" />
+  <meta property="og:description" content="Lis la Bible sans connexion, écoute-la, prie matin et soir et avance avec ceux que tu aimes. Abide est gratuite sur Android." />
+  <meta property="og:url" content="https://www.toabide.online/" />
+  <meta property="og:image" content="https://www.toabide.online/assets/img/partage.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Abide",
+    "operatingSystem": "Android",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": ["fr", "en", "es"],
+    "url": "https://www.toabide.online/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.toabide.app",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "XOF" }
+  }
+  </script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit.woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="site">
+<body class="accueil">
+  <a class="saut" href="#contenu">Aller au contenu</a>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="anchor" viewBox="0 0 24 24"><path d="M12 22V8" /> <path d="M5 12H2a10 10 0 0 0 20 0h-3" /> <circle cx="12" cy="5" r="3" /></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></symbol>
+    <symbol id="book-open" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+    <symbol id="highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol>
+    <symbol id="languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol>
+    <symbol id="menu-ic" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+    <symbol id="moon-star" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9" /> <path d="M20 3v4" /> <path d="M22 5h-4" /></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+    <symbol id="sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="sunrise" viewBox="0 0 24 24"><path d="M12 2v8" /> <path d="m4.93 10.93 1.41 1.41" /> <path d="M2 18h2" /> <path d="M20 18h2" /> <path d="m19.07 10.93-1.41 1.41" /> <path d="M22 22H2" /> <path d="m8 6 4-4 4 4" /> <path d="M16 18a4 4 0 0 0-8 0" /></symbol>
+    <symbol id="wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  </svg>
+  <div class="bandeau">
     <div class="wrap">
-      <a class="brand" href="/">
-        <span class="mark">A</span>
-        <span class="name">Abide</span>
-      </a>
-      <nav class="site">
-        <a href="faq.html">Questions fréquentes</a>
-        <a href="privacy.html">Politique de confidentialité</a>
-        <a href="terms.html">Conditions d’utilisation</a>
-        <a href="mailto:ldejoas@gmail.com">Contact</a>
+      <p><svg class="ic" aria-hidden="true"><use href="#flame"/></svg><span data-temps>Abide est disponible gratuitement sur Google Play.</span></p>
+      <a href="https://play.google.com/store/apps/details?id=com.toabide.app"><span>Ouvrir </span>Google Play</a>
+    </div>
+  </div>
+  <header class="entete">
+    <div class="wrap">
+      <a class="marque" href="index.html"><img src="assets/img/logo-or.png" width="46" height="46" alt="" />Abide</a>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="#application">L’application</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#ensemble">Ensemble</a>
+        <a href="#abide-plus">Abide Plus</a>
+        <a href="faq.html">Questions</a>
       </nav>
+      <a class="btn petit" href="https://play.google.com/store/apps/details?id=com.toabide.app">Installer <i><svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></i></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <svg class="ic ouvrir" aria-hidden="true"><use href="#menu-ic"/></svg><svg class="ic fermer" aria-hidden="true"><use href="#x"/></svg>
+      </button>
     </div>
   </header>
-
-  <main>
-    <section class="hero wrap">
-      <p class="verse">« Demeurez en moi, et je demeurerai en vous. »</p>
-      <p class="ref">Jean 15.4</p>
-      <h1>Ta Bible, ta prière,<br />ton guide au quotidien.</h1>
-      <p class="lead">
-        Abide t'accompagne chaque jour dans la lecture de la Bible, la prière et ta
-        croissance spirituelle, avec un guide IA pastoral qui répond à tes questions,
-        sans jamais remplacer ton église.
-      </p>
-      <div class="cta-row">
-        <a class="btn primary" href="#">
-          Bientôt disponible sur Google Play
-        </a>
-        <a class="btn ghost" href="#features">Découvrir l’app</a>
+  <main id="contenu">
+    <section class="hero">
+      <picture>
+        <source media="(max-width: 640px)" srcset="assets/img/choeur-m.webp" />
+        <img src="assets/img/choeur-1920.webp" srcset="assets/img/choeur-1000.webp 1000w, assets/img/choeur-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Un chœur chante à pleine voix, bras ouverts, dans une église de Lagos" fetchpriority="high" />
+      </picture>
+      <div class="wrap">
+        <div class="texte">
+          <p class="ref">« Demeurez en moi, et je demeurerai en vous. » <span>Jean 15.4</span></p>
+          <h1>Entre deux dimanches, <em>reste près de Dieu.</em></h1>
+          <p class="chapo">Le dimanche, on chante ensemble. Le lundi, chacun retrouve ses combats. Abide t’aide à lire la Bible, à prier et à tenir, chaque jour de la semaine.</p>
+          <div class="actions">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.toabide.app">Installer sur Google Play <i><svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></i></a>
+            <p class="preuve"><strong>Gratuit sur Android</strong> La Bible se lit sans compte et sans réseau</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="features wrap" id="features">
-      <div class="feature">
-        <span class="icon">📖</span>
-        <h3>Bible complète, hors ligne</h3>
-        <p>Plusieurs traductions, disponibles même sans connexion, avec surlignages et notes personnelles.</p>
+    <section class="section clair bord-haut" id="pourquoi">
+      <div class="wrap">
+        <div class="pourquoi">
+          <div class="collage">
+            <img class="p1" src="assets/img/trois-amies.webp" width="900" height="723" loading="lazy" alt="Trois amies lisent la Bible ensemble sur un canapé" />
+            <img class="p2" src="assets/img/lecture-herbe.webp" width="640" height="758" loading="lazy" alt="Une jeune femme lit sa Bible dehors, au soleil" />
+            <p class="cartouche c1"><strong>0 F</strong> pour lire, écouter et prier</p>
+            <p class="cartouche c2"><img src="assets/img/logo-or.png" width="44" height="44" alt="" loading="lazy" /> Abide veut dire « demeurer »</p>
+          </div>
+          <div>
+            <p class="rameau"><svg class="ic" aria-hidden="true"><use href="#sprout"/></svg> Pourquoi Abide</p>
+            <h2>Demeurer en Christ, se porter les uns les autres</h2>
+            <div class="onglets" role="tablist" aria-label="Ce qui nous anime">
+              <button type="button" role="tab" id="o1" aria-controls="v1" aria-selected="true">Demeurer</button>
+              <button type="button" role="tab" id="o2" aria-controls="v2" aria-selected="false" tabindex="-1">Partager</button>
+              <button type="button" role="tab" id="o3" aria-controls="v3" aria-selected="false" tabindex="-1">Revenir</button>
+            </div>
+            <div class="volets">
+              <div role="tabpanel" id="v1" aria-labelledby="o1">
+                <p>Dans Jean 15, Jésus parle d’un cep et de ses sarments. La branche ne porte du fruit que si elle reste attachée.</p>
+                <p>Notre foi se joue là : pas dans les grands élans, mais dans ce lien gardé vivant, un chapitre et une prière à la fois.</p>
+              </div>
+              <div role="tabpanel" id="v2" aria-labelledby="o2" hidden>
+                <p>Ce que tu reçois le matin peut relever quelqu’un le soir.</p>
+                <p>Envoie un verset à un ami. Propose ton parcours de lecture à ta famille. Garde les fardeaux de tes proches dans ton journal de prière, et reviens leur dire quand Dieu a répondu.</p>
+              </div>
+              <div role="tabpanel" id="v3" aria-labelledby="o3" hidden>
+                <p>Il y a des semaines où la Bible reste fermée. Ici, personne ne te le reproche.</p>
+                <p>Un rappel doux, une courte prière, et tu reprends là où tu t’étais arrêté. La porte est restée ouverte.</p>
+              </div>
+            </div>
+            <div class="pied">
+              <a class="btn nuit" href="#application">Découvrir l’app <i><svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></i></a>
+              <p>Abide accompagne ta marche. Elle ne remplace ni ton église, ni ton pasteur.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="chiffres">
+          <li><svg class="ic" aria-hidden="true"><use href="#book-open"/></svg><strong>23</strong> versions de la Bible</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#map"/></svg><strong>14</strong> parcours de lecture</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#languages"/></svg><strong>3</strong> langues : français, anglais, espagnol</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#wifi-off"/></svg><strong>66</strong> livres inclus, même hors ligne</li>
+        </ul>
       </div>
-      <div class="feature">
-        <span class="icon">🕊️</span>
-        <h3>Sanctuaire de prière</h3>
-        <p>Un journal de prière, des rappels du matin et du soir, et des temps de jeûne accompagnés.</p>
+    </section>
+
+    <section class="section sombre bord-haut bord-bas" id="application">
+      <div class="wrap">
+        <div class="tete">
+          <h2>Trois lieux où demeurer, toute la semaine</h2>
+          <p>On entre dans Abide comme dans une maison. Chaque pièce a son nom, et une raison d’y revenir.</p>
+        </div>
+        <div class="lieux">
+          <article class="lieu">
+            <img src="assets/img/femme-bible.webp" width="800" height="840" loading="lazy" alt="Une femme debout lit une grande Bible ouverte" />
+            <div>
+              <small>La Bible</small>
+              <h3><svg class="ic" aria-hidden="true"><use href="#book-open"/></svg> Immersion</h3>
+              <p>Lis, surligne, prends des notes. La Louis Segond t’attend même sans réseau, et s’écoute lue par des voix humaines.</p>
+            </div>
+          </article>
+          <article class="lieu">
+            <img src="assets/img/priere-homme.webp" width="800" height="900" loading="lazy" alt="Un homme prie, les yeux fermés et les mains jointes" />
+            <div>
+              <small>La prière</small>
+              <h3><svg class="ic" aria-hidden="true"><use href="#flame"/></svg> Le Sanctuaire</h3>
+              <p>Une prière le matin, une le soir, un journal pour tes sujets, et les jeûnes de l’année vécus jour après jour.</p>
+            </div>
+          </article>
+          <article class="lieu">
+            <img src="assets/img/duo-bible.webp" width="900" height="600" loading="lazy" alt="Deux amis étudient un passage de la Bible" />
+            <div>
+              <small>Le Guide IA</small>
+              <h3><svg class="ic" aria-hidden="true"><use href="#anchor"/></svg> L’Ancre</h3>
+              <p>Pose la question que tu n’oses pas poser. Le Guide te répond à partir de l’Écriture, avec les passages à ouvrir.</p>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">✨</span>
-        <h3>Un guide spirituel IA</h3>
-        <p>Pose tes questions sur un passage, une difficulté, un thème biblique, dans un vrai dialogue pastoral.</p>
+    </section>
+
+    <section class="section clair">
+      <div class="wrap poche">
+        <div class="duo">
+          <div class="tel"><img src="assets/app/home.webp" width="600" height="1298" loading="lazy" alt="Accueil d’Abide : verset du jour, prière du matin, série de 12 jours et parcours en cours" /></div>
+          <div class="tel"><img src="assets/app/jean.webp" width="600" height="1298" loading="lazy" alt="Lecture de Jean 15 dans Abide, avec le verset 4 surligné" /></div>
+        </div>
+        <div>
+          <p class="rameau"><svg class="ic" aria-hidden="true"><use href="#sprout"/></svg> Dans l’app</p>
+          <h2>Ta Bible dans la poche, même là où le réseau s’arrête</h2>
+          <ul class="atouts">
+            <li><svg class="ic" aria-hidden="true"><use href="#wifi-off"/></svg><strong>Hors ligne</strong> Au village, dans le bus ou en avion, le texte s’ouvre.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#headphones"/></svg><strong>À l’écoute</strong> La Bible continue, même écran verrouillé.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#highlighter"/></svg><strong>À ta main</strong> Surlignages, notes, signets et 7 polices de lecture.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#flame"/></svg><strong>Fidèle</strong> Ta flamme grandit chaque jour où tu lis.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg><strong>Mieux retenir</strong> Cinq questions pour revoir le chapitre lu.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#bell"/></svg><strong>Au bon moment</strong> Des rappels réglés un par un, à tes heures.</li>
+          </ul>
+          <a class="btn nuit" href="https://play.google.com/store/apps/details?id=com.toabide.app">Installer Abide <i><svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></i></a>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">🗺️</span>
-        <h3>Des parcours de lecture</h3>
-        <p>Des plans thématiques sur plusieurs jours, et une recommandation adaptée à ton propre chemin de foi.</p>
+    </section>
+
+    <section class="section brume bord-haut" id="parcours">
+      <div class="wrap">
+        <div class="tete">
+          <h2>Un parcours pour ce que tu traverses en ce moment</h2>
+          <p>Quelques chapitres par jour, choisis pour une saison de ta vie. Tu avances à ton rythme.</p>
+        </div>
+        <div class="parcours">
+          <article class="chemin">
+            <h3>L’inquiétude ne te lâche pas</h3>
+            <p><b>La paix plus forte que l’anxiété.</b> Déposer tes inquiétudes devant Dieu et apprendre à respirer autrement.</p>
+            <p class="lectures">Psaumes 23, Ésaïe 41, Philippiens 4</p>
+            <p class="jours">7 jours <i style="--n:7"></i></p>
+          </article>
+          <article class="chemin">
+            <h3>Tu pleures quelqu’un</h3>
+            <p><b>Traverser le deuil sans être seul.</b> Marcher dans la vallée avec des textes qui n’ont pas peur de ta douleur.</p>
+            <p class="lectures">Psaumes 34, Jean 11, Apocalypse 21</p>
+            <p class="jours">10 jours <i style="--n:10"></i></p>
+          </article>
+          <article class="chemin">
+            <h3>Une blessure reste ouverte</h3>
+            <p><b>Le chemin du pardon.</b> Recevoir d’abord le pardon de Dieu, puis le laisser couler vers les autres.</p>
+            <p class="lectures">Luc 15, Genèse 45, Éphésiens 4</p>
+            <p class="jours">12 jours <i style="--n:12"></i></p>
+          </article>
+          <article class="chemin">
+            <h3>Tu ne sais plus qui tu es</h3>
+            <p><b>Qui je suis en Christ.</b> Remplacer les étiquettes que tu portes par ce que Dieu dit vraiment de toi.</p>
+            <p class="lectures">Psaumes 139, Jean 15, Romains 8</p>
+            <p class="jours">21 jours <i style="--n:21"></i></p>
+          </article>
+          <article class="chemin">
+            <h3>Tu ne trouves pas les mots</h3>
+            <p><b>Apprendre à prier.</b> Sortir des formules et parler à Dieu simplement.</p>
+            <p class="lectures">Matthieu 6, Psaumes 63, Jean 17</p>
+            <p class="jours">10 jours <i style="--n:10"></i></p>
+          </article>
+          <article class="chemin">
+            <h3>Tu veux te relever après une chute</h3>
+            <p><b>David, un cœur selon Dieu.</b> Le berger devenu roi : les victoires, les fuites, la chute, le relèvement.</p>
+            <p class="lectures">1 Samuel 17, Psaumes 51, Psaumes 139</p>
+            <p class="jours">30 jours <i style="--n:30"></i></p>
+          </article>
+        </div>
+        <div class="suite">
+          <p>Huit autres parcours t’attendent dans l’app, et tu peux composer le tien.</p>
+          <a class="lien" href="https://play.google.com/store/apps/details?id=com.toabide.app">Commencer un parcours <svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
       </div>
-      <div class="feature">
-        <span class="icon">🔥</span>
-        <h3>Une série qui t’encourage</h3>
-        <p>Garde le rythme jour après jour, sans pression, juste un rappel doux de revenir.</p>
+    </section>
+
+    <section class="section clair bord-haut bord-bas" id="ensemble">
+      <div class="wrap">
+        <div class="centre">
+          <h2>La foi se garde mieux à plusieurs</h2>
+          <p>Abide tient dans une main, mais elle est faite pour en rejoindre d’autres. Voici comment la vivre avec les tiens.</p>
+        </div>
+        <ul class="ensemble">
+          <li>
+            <img src="assets/img/famille.webp" width="1000" height="667" loading="lazy" alt="Quatre femmes de trois générations lisent un livre ensemble" />
+            <h3>En famille</h3>
+            <p>Choisissez le même parcours, chacun sur son téléphone, et parlez-en au repas du soir.</p>
+          </li>
+          <li>
+            <img src="assets/img/etude-groupe.webp" width="900" height="600" loading="lazy" alt="Des amis discutent autour de la Bible dans un salon" />
+            <h3>Entre amis</h3>
+            <p>Transforme un verset en image et envoie-le à celui qui vit un jour difficile.</p>
+          </li>
+          <li>
+            <img src="assets/img/banc-telephone.webp" width="1000" height="741" loading="lazy" alt="Un jeune homme sourit en lisant un message sur son téléphone" />
+            <h3>Avec celui qui hésite</h3>
+            <p>Partage ton lien d’invitation. Dès dix proches inscrits, tu reçois des jours de premium.</p>
+          </li>
+          <li>
+            <img src="assets/img/assemblee.webp" width="1000" height="668" loading="lazy" alt="Une assemblée joyeuse, Bible à la main" />
+            <h3>À l’église</h3>
+            <p>Prépare l’étude de la semaine avec le Guide, puis retrouve tes notes et tes versets surlignés le dimanche.</p>
+          </li>
+        </ul>
       </div>
-      <div class="feature">
-        <span class="icon">🎁</span>
-        <h3>Invite tes proches</h3>
-        <p>Partage Abide autour de toi et débloque des jours de premium, avec un usage étendu du guide.</p>
+    </section>
+
+    <section class="assemblee">
+      <img src="assets/img/cercle-priere-1600.webp" srcset="assets/img/cercle-priere-900.webp 900w, assets/img/cercle-priere-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Un groupe de jeunes prie en cercle, main dans la main" />
+      <div class="voile"></div>
+      <div class="wrap">
+        <blockquote>« Car là où deux ou trois sont assemblés en mon nom, je suis au milieu d’eux. »<cite>Matthieu 18.20</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="section clair bord-haut">
+      <div class="wrap journee">
+        <div>
+          <h2>Une journée ordinaire, habitée par Dieu</h2>
+          <ol class="heures">
+            <li>
+              <img src="assets/img/bible-matin.webp" width="600" height="440" loading="lazy" alt="" />
+              <div><h3><svg class="ic" aria-hidden="true"><use href="#sunrise"/></svg> Le matin</h3><p>Le verset du jour et une courte prière, avant que le bruit commence.</p></div>
+            </li>
+            <li>
+              <img src="assets/img/ecoute.webp" width="900" height="682" loading="lazy" alt="" />
+              <div><h3><svg class="ic" aria-hidden="true"><use href="#sun"/></svg> Dans la journée</h3><p>Un chapitre dans les oreilles sur la route, ou quelques versets pendant la pause.</p></div>
+            </li>
+            <li>
+              <img src="assets/img/bougies.webp" width="1200" height="799" loading="lazy" alt="" />
+              <div><h3><svg class="ic" aria-hidden="true"><use href="#moon-star"/></svg> Le soir</h3><p>Tu déposes ta journée, tu nommes ceux que tu portes, et tu dors en paix.</p></div>
+            </li>
+          </ol>
+        </div>
+        <div class="tel"><img src="assets/app/moment.webp" width="600" height="1298" loading="lazy" alt="La prière du matin dans Abide : verset du jour, prière et sujets de prière" /></div>
+      </div>
+    </section>
+
+    <section class="section sombre bord-haut bord-bas" id="abide-plus">
+      <div class="wrap">
+        <div class="tete">
+          <h2>La Parole est gratuite. Elle le restera.</h2>
+          <p>Abide Plus existe pour ceux qui veulent un temps sans interruption et soutenir la mission.</p>
+        </div>
+        <div class="offres">
+          <div class="offre">
+            <h3>Abide</h3>
+            <p>Gratuit, pour tous.</p>
+            <ul>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> La Bible en 23 versions, à lire hors ligne</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> La Bible en audio, lue par des voix humaines</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> La prière, le journal et les jeûnes</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> Tous les parcours de lecture</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> Le Guide et les quiz, avec un quota quotidien</li>
+            </ul>
+            <p class="note">Quelques publicités, jamais pendant la lecture, l’écoute, la prière ou l’échange avec le Guide.</p>
+          </div>
+          <div class="offre plus">
+            <h3>Abide Plus</h3>
+            <p>Un abonnement mensuel, résiliable à tout moment.</p>
+            <ul>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> Aucune publicité, nulle part dans l’app</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> Le Guide jusqu’à 50 messages par jour</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#check"/></svg> Des quiz bibliques sans limite</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#heart"/></svg> Ton soutien à la mission d’Abide</li>
+            </ul>
+            <p class="note">Le prix s’affiche dans l’app, dans ta devise, avant que tu confirmes. Le paiement passe par Google Play.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section clair">
+      <div class="wrap questions">
+        <div>
+          <h2>Ce que l’on nous demande souvent</h2>
+          <a class="lien" href="faq.html">Toutes les questions <svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+        <div>
+          <details>
+            <summary>Faut-il créer un compte ? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Pas pour lire, écouter ni prier. Un compte sert à échanger avec le Guide, à inviter des proches et à retrouver tes notes d’un téléphone à l’autre.</p>
+          </details>
+          <details>
+            <summary>Le Guide IA remplace-t-il mon pasteur ? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Non. C’est une aide à la réflexion et à l’étude, qui peut se tromper. Pour les décisions importantes, parle à ton pasteur et à ta communauté.</p>
+          </details>
+          <details>
+            <summary>Mes prières restent-elles privées ? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Aucun autre utilisateur ne peut les voir. Elles sont gardées sur ton téléphone et, si tu as un compte, synchronisées avec nos serveurs. Tout est expliqué dans la <a href="privacy.html">politique de confidentialité</a>.</p>
+          </details>
+          <details>
+            <summary>Abide existe-t-elle sur iPhone ? <svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Pas encore. Abide est disponible sur Android, et une version iPhone est prévue.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sombre bord-haut invite" style="--fond:var(--nuit3);background:var(--nuit3)">
+      <div class="wrap">
+        <div class="texte">
+          <h2>Ce soir, ouvre Jean 15</h2>
+          <p>Installe Abide, touche « Passer » si tu ne veux pas de compte, et lis le chapitre qui a donné son nom à l’app. Quelques minutes suffisent pour commencer.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.toabide.app">Installer sur Google Play <i><svg class="ic" aria-hidden="true"><use href="#arrow-right"/></svg></i></a>
+        </div>
+        <div class="qr"><img src="assets/img/qr-google-play.svg" width="188" height="188" loading="lazy" alt="QR code vers Abide sur Google Play" />Scanne avec ton téléphone Android</div>
       </div>
     </section>
   </main>
-
-  <footer class="site">
+  <footer class="pied-page">
     <div class="wrap">
-      <p>© 2026 Abide. Tous droits réservés.</p>
-      <p>
-        <a href="/faq.html">FAQ</a> ·
-        <a href="/privacy.html">Confidentialité</a> ·
-        <a href="/terms.html">Conditions</a> ·
-        <a href="mailto:ldejoas@gmail.com">Contact</a>
-      </p>
+      <div class="colonnes">
+        <div>
+          <a class="marque" href="index.html"><img src="assets/img/logo-or.png" width="46" height="46" alt="" />Abide</a>
+          <p>« Demeurez en moi, et je demeurerai en vous. »<br />Jean 15.4</p>
+        </div>
+        <div>
+          <h2>Découvrir</h2>
+          <ul>
+            <li><a href="#application">L’application</a></li>
+            <li><a href="#parcours">Les parcours</a></li>
+            <li><a href="#ensemble">Vivre la foi ensemble</a></li>
+            <li><a href="#abide-plus">Abide Plus</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="faq.html">Questions fréquentes</a></li>
+            <li><a href="privacy.html">Confidentialité</a></li>
+            <li><a href="terms.html">Conditions d’utilisation</a></li>
+            <li><a href="delete-account.html">Supprimer mon compte</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Nous écrire</h2>
+          <p>Une question, une idée, un mot d’encouragement ? Écris-nous, nous te répondrons.</p>
+          <a class="mail" href="mailto:ldejoas@gmail.com">ldejoas@gmail.com</a>
+        </div>
+      </div>
+      <div class="bas">
+        <p>© 2026 Abide. Tous droits réservés.</p>
+        <p>Photos : Pexels. Textes bibliques : Louis Segond 1910.</p>
+      </div>
     </div>
   </footer>
+  <script src="site.js" defer></script>
 </body>
 </html>

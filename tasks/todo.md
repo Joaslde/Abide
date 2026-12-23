@@ -11,6 +11,26 @@
 
 ---
 
+## 🔴 EN COURS, Refonte complète de la landing page (démarrée le 2026-12-23)
+
+Demande de l'utilisateur : nouveau site complet (textes et style), inspiré du modèle
+`landing/_reference/modele-style.jpg` (non déployé, voir `landing/.vercelignore`), avec la
+charte Abide (nuit et or), des photos de communauté et de foi, et le logo de l'app comme
+logo et favicon. **Texte des pages légales inchangé** (privacy, terms, delete-account).
+
+- [x] 1. Choisir les photos (Pexels, licence libre) et les convertir en WebP dans `landing/assets/img/`
+- [x] 2. Captures réelles de l'app dans `landing/assets/app/`
+- [x] 3. Logo, favicon, image de partage, polices hébergées localement
+- [x] 4. `landing/index.html` : tout le contenu réécrit (faits vérifiés dans l'app, rien d'inventé)
+- [x] 5. `landing/styles.css` et `landing/site.js` : nouveau style, menu mobile, onglets
+- [x] 6. Pages légales : nouvel habillage, texte vérifié identique à l'ancien
+- [x] 7. `landing/faq.html` : réponses mises à jour (Abide Plus, langues, versions)
+- [x] 8. Vérifications : ordinateur, tablette, téléphone, console, liens, contrastes
+- [x] 8 bis. Texte des 3 pages légales comparé à la version git : identique (2026-12-23)
+- [ ] 9. À tester et approuver par l'utilisateur, puis commit et déploiement Vercel (avec son accord)
+
+---
+
 ## 🔴 EN COURS, Version 1.7 (branche `feat/v1.7`, démarrée le 2026-11-26)
 
 Retours de l'utilisateur après la 1.6. Décisions prises le 2026-11-26 : vrai écran de
